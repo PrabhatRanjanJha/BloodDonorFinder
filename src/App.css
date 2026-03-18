@@ -1,0 +1,429 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  /* background: radial-gradient(circle at top left, #1a0003 0%, #090909 35%, #050505 100%); */
+  background: linear-gradient(160deg, #4a0008 0%, #1a0003 35%, #000000 100%);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.background-blur {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.bg-red-1 {
+  width: 260px;
+  height: 260px;
+  background: rgba(229, 9, 20, 0.22);
+  top: 60px;
+  left: -40px;
+}
+
+.bg-red-2 {
+  width: 340px;
+  height: 340px;
+  background: rgba(229, 9, 20, 0.16);
+  right: -80px;
+  top: 220px;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 32px 20px 50px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero {
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.15);
+  color: #ff8c93;
+  font-size: 13px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(229, 9, 20, 0.28);
+}
+
+.hero h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #d1d1d1;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.hero-right {
+  display: grid;
+  gap: 14px;
+}
+
+.hero-stat-card {
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-stat-number {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.hero-stat-label {
+  font-size: 14px;
+  color: #9f9f9f;
+}
+
+.controls {
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.section-title p {
+  color: #9f9f9f;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-box label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.control-box select,
+.control-box input {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+.control-box select:focus,
+.control-box input:focus {
+  border-color: rgba(229, 9, 20, 0.8);
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.12);
+}
+
+.control-box select option {
+  background: #111111;
+  color: white;
+}
+
+.control-box input::placeholder {
+  color: #b8b8b8;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  border-radius: 20px;
+  padding: 22px;
+  transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(229, 9, 20, 0.12);
+}
+
+.summary-label {
+  color: #9f9f9f;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.summary-card h3 {
+  font-size: 28px;
+}
+
+.loading-wrapper,
+.empty-state {
+  border-radius: 24px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.loading-text {
+  margin-top: 14px;
+  color: #d1d1d1;
+  font-size: 16px;
+}
+
+.loader {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border: 4px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid #e50914;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.donor-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.donor-card {
+  border-radius: 22px;
+  padding: 22px;
+  transition: transform 0.3s ease;
+}
+
+.donor-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 9, 20, 0.35);
+  box-shadow: 0 18px 40px rgba(229, 9, 20, 0.12);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-top h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.location-text {
+  color: #9f9f9f;
+  font-size: 14px;
+}
+
+.blood-badge {
+  min-width: 58px;
+  text-align: center;
+  background: linear-gradient(135deg, #ff1a28, #9f0610);
+  color: white;
+  font-weight: bold;
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #9f9f9f;
+}
+
+.info-value {
+  font-size: 15px;
+}
+
+.status {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.available {
+  background: rgba(37, 211, 102, 0.15);
+  color: #7ef2a6;
+}
+
+.not-available {
+  background: rgba(229, 9, 20, 0.15);
+  color: #ff8d95;
+}
+
+.request-btn,
+.requested-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.request-btn {
+  background: linear-gradient(135deg, #ff1a28, #a1050f);
+  color: white;
+  cursor: pointer;
+}
+
+.request-btn:hover {
+  transform: translateY(-2px);
+}
+
+.requested-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-grid,
+  .summary-grid,
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 14px 40px;
+  }
+
+  .hero,
+  .controls,
+  .summary-card,
+  .donor-card {
+    padding: 18px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+}
+
+.blood-group-section {
+  margin-bottom: 24px;
+}
+
+.chip-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.blood-group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f3f3;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(229, 9, 20, 0.35);
+  box-shadow: 0 8px 18px rgba(229, 9, 20, 0.12);
+}
+
+.active-chip {
+  background: linear-gradient(135deg, #ff1a28, #9f0610);
+  color: white;
+  border: 1px solid rgba(255, 26, 40, 0.6);
+  box-shadow: 0 10px 22px rgba(229, 9, 20, 0.28);
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, 1fr);
+}
